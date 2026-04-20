@@ -1,3 +1,10 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "workspace-hero",
+      "description": "Clean minimalist workspace",
+      "imageUrl": "https://picsum.photos/seed/workspace1/1200/800",
+      "imageHint": "minimalist desk"
+    }
+  ]
 }
