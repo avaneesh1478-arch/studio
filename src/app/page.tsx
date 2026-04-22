@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
+import { ModeToggle } from "@/components/mode-toggle";
 
 export default function WorkspaceWriter() {
   const { 
@@ -84,7 +85,11 @@ export default function WorkspaceWriter() {
         onSearchChange={setSearchQuery}
       />
 
-      <main className="flex-1 h-full overflow-hidden">
+      <main className="flex-1 h-full overflow-hidden relative">
+        <div className="absolute top-6 right-8 z-50">
+          <ModeToggle />
+        </div>
+
         {selectedDoc ? (
           <Editor 
             document={selectedDoc} 
@@ -93,7 +98,7 @@ export default function WorkspaceWriter() {
         ) : (
           <div className="h-full flex flex-col items-center justify-center p-8 text-center animate-in fade-in zoom-in duration-500">
             <div className="max-w-md space-y-6">
-              <div className="bg-primary/5 w-24 h-24 rounded-3xl flex items-center justify-center mx-auto mb-8 transition-transform hover:scale-105 duration-300">
+              <div className="bg-primary/5 dark:bg-primary/10 w-24 h-24 rounded-3xl flex items-center justify-center mx-auto mb-8 transition-transform hover:scale-105 duration-300">
                 {selectedWorkspace ? (
                   <Layout size={48} className="text-primary" />
                 ) : (
@@ -133,21 +138,21 @@ export default function WorkspaceWriter() {
               )}
 
               <div className="pt-12 grid grid-cols-3 gap-4">
-                <div className="p-4 rounded-2xl bg-white shadow-sm border border-transparent hover:border-primary/20 transition-all text-center">
+                <div className="p-4 rounded-2xl bg-card shadow-sm border border-transparent hover:border-primary/20 transition-all text-center">
                   <div className="bg-primary/10 w-10 h-10 rounded-full flex items-center justify-center mx-auto mb-3">
                     <FileText size={20} className="text-primary" />
                   </div>
                   <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Editor</p>
                   <p className="text-xs mt-1 font-medium">Distraction-free writing</p>
                 </div>
-                <div className="p-4 rounded-2xl bg-white shadow-sm border border-transparent hover:border-accent/20 transition-all text-center">
+                <div className="p-4 rounded-2xl bg-card shadow-sm border border-transparent hover:border-accent/20 transition-all text-center">
                   <div className="bg-accent/10 w-10 h-10 rounded-full flex items-center justify-center mx-auto mb-3 text-accent">
                     <Search size={20} />
                   </div>
                   <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Search</p>
                   <p className="text-xs mt-1 font-medium">Find anything instantly</p>
                 </div>
-                <div className="p-4 rounded-2xl bg-white shadow-sm border border-transparent hover:border-primary/20 transition-all text-center">
+                <div className="p-4 rounded-2xl bg-card shadow-sm border border-transparent hover:border-primary/20 transition-all text-center">
                   <div className="bg-primary/10 w-10 h-10 rounded-full flex items-center justify-center mx-auto mb-3 text-primary">
                     <Settings size={20} />
                   </div>

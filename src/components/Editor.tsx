@@ -80,7 +80,7 @@ export function Editor({ document, onUpdate }: EditorProps) {
   return (
     <div className="flex flex-col h-full bg-background relative overflow-hidden">
       {/* Header */}
-      <header className="px-8 py-6 border-b bg-background/80 backdrop-blur-sm sticky top-0 z-10 flex items-center justify-between">
+      <header className="px-8 py-6 border-b bg-background/80 backdrop-blur-sm sticky top-0 z-10 flex items-center justify-between pr-24">
         <div className="flex-1">
           <input 
             className="text-3xl font-headline font-bold bg-transparent border-none outline-none focus:ring-0 w-full text-foreground/90"
@@ -121,7 +121,7 @@ export function Editor({ document, onUpdate }: EditorProps) {
           <div className="relative flex-1 group">
             <Textarea
               ref={editorRef}
-              className="w-full min-h-[600px] text-lg leading-relaxed p-8 border-none focus-visible:ring-0 bg-white shadow-sm rounded-xl resize-none font-body transition-shadow hover:shadow-md"
+              className="w-full min-h-[600px] text-lg leading-relaxed p-8 border-none focus-visible:ring-0 bg-card shadow-sm rounded-xl resize-none font-body transition-shadow hover:shadow-md"
               placeholder="Start writing your thoughts..."
               value={content}
               onChange={(e) => setContent(e.target.value)}
@@ -131,7 +131,7 @@ export function Editor({ document, onUpdate }: EditorProps) {
 
         {/* AI Refinement Sidebar Overlay */}
         {showRefiner && (
-          <div className="fixed top-0 right-0 w-[400px] h-full bg-white shadow-2xl z-20 border-l animate-in slide-in-from-right duration-300 flex flex-col">
+          <div className="fixed top-0 right-0 w-[400px] h-full bg-card shadow-2xl z-20 border-l animate-in slide-in-from-right duration-300 flex flex-col">
             <div className="p-6 border-b flex items-center justify-between bg-accent/5">
               <div className="flex items-center gap-2">
                 <Sparkles size={20} className="text-accent" />
@@ -176,7 +176,7 @@ export function Editor({ document, onUpdate }: EditorProps) {
                         <MessageSquare size={12} /> Alternative Phrasing
                       </p>
                       {refinementResult.rephrasingOptions.map((option, idx) => (
-                        <div key={idx} className="p-3 text-sm border rounded-lg hover:border-accent/50 cursor-pointer transition-colors group relative bg-white">
+                        <div key={idx} className="p-3 text-sm border rounded-lg hover:border-accent/50 cursor-pointer transition-colors group relative bg-card">
                           {option}
                           <Button 
                             variant="ghost" 
